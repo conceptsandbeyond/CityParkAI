@@ -10,6 +10,7 @@ import { X, MapPin, Apple } from "lucide-react";
 import { ParkingSpotWithPricing, PricingOption } from "../types";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { BottomNavigation } from "@/components/bottom-navigation";
 
 interface SpotDetailsProps {
   spotId: string;
@@ -35,7 +36,7 @@ export default function SpotDetails({ params }: { params: { spotId: string } }) 
     mutationFn: async (reservationData: any) => {
       return apiRequest("POST", "/api/reservations", reservationData);
     },
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       queryClient.invalidateQueries({ queryKey: ["/api/reservations"] });
       setLocation(`/confirmation/${data.id}`);
     },

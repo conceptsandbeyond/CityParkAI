@@ -191,6 +191,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      phone: insertUser.phone || null,
       createdAt: new Date()
     };
     this.users.set(id, user);
@@ -267,6 +268,12 @@ export class MemStorage implements IStorage {
     const spot: ParkingSpot = {
       ...insertSpot,
       id,
+      description: insertSpot.description || null,
+      ownerId: insertSpot.ownerId || null,
+      amenities: insertSpot.amenities || null,
+      photos: insertSpot.photos || null,
+      isActive: insertSpot.isActive ?? true,
+      restrictions: insertSpot.restrictions || null,
       createdAt: new Date(),
     };
     this.parkingSpots.set(id, spot);
@@ -313,6 +320,8 @@ export class MemStorage implements IStorage {
     const reservation: Reservation = {
       ...insertReservation,
       id,
+      status: insertReservation.status || 'active',
+      paymentStatus: insertReservation.paymentStatus || 'pending',
       createdAt: new Date(),
     };
     this.reservations.set(id, reservation);

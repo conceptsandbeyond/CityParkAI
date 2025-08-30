@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Navigation, Share, Download, MapPin } from "lucide-react";
 import { Reservation } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Confirmation({ params }: { params: { reservationId: string } }) {
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
 
   const { data: reservation, isLoading } = useQuery<Reservation>({
     queryKey: ["/api/reservations", params.reservationId],

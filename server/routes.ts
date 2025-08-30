@@ -10,7 +10,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/spots", async (req, res) => {
     try {
       const spots = await storage.getParkingSpots();
-      res.json(spots);
+      
+      // Add current pricing to each spot
+      const spotsWithPricing = await Promise.all(
+        spots.map(async (spot) => ({
+          ...spot,
+          currentPrice: await storage.getCurrentPrice(spot.id),
+        }))
+      );
+      
+      res.json(spotsWithPricing);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch parking spots" });
     }
