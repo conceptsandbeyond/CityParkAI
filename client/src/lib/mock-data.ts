@@ -1,0 +1,36 @@
+import { ParkingSpotWithPricing } from "../types";
+
+export const MOCK_SPOTS: ParkingSpotWithPricing[] = [
+  {
+    id: "spot-1",
+    name: "MPG Parking - 16 LLC Garage",
+    address: "100 W. 26th St, New York, NY 10001",
+    latitude: "40.7465623",
+    longitude: "-73.9898453",
+    description: "Covered garage parking with valet service",
+    spotType: "garage",
+    vehicleSize: "standard",
+    basePrice: "40.00",
+    currentPrice: 40,
+    amenities: ["covered", "valet", "security"],
+    photos: ["https://images.unsplash.com/photo-1590674899484-d5640e854abe?w=800"],
+    isActive: true,
+    restrictions: "No oversize vehicles",
+  },
+  {
+    id: "spot-2", 
+    name: "Street Parking - W 27th St",
+    address: "W 27th St between 6th & 7th Ave, New York, NY",
+    latitude: "40.7470123",
+    longitude: "-73.9901234",
+    description: "Street parking with meter",
+    spotType: "street",
+    vehicleSize: "standard", 
+    basePrice: "15.00",
+    currentPrice: 15,
+    amenities: ["metered"],
+    photos: ["https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=800"],
+    isActive: true,
+    restrictions: "2 hour limit",
+  },
+];
